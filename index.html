@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrainerSync Process Portfolio</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">CPT208 Process Portfolio</div>
+          <h1>TrainerSync</h1>
+          <p>
+            A course portfolio documenting the end-to-end process behind our Active Lifestyles project,
+            from motivation and research to low-fidelity ideation, implementation, and evaluation planning.
+          </p>
+          <p><strong>Module:</strong> CPT208 Human-Centric Computing | <strong>Track:</strong> Active Lifestyles (C3 Go Trainers)</p>
+          <div class="hero-links">
+            <a href="#architecture">Project Architecture</a>
+            <a href="#motivation">Motivation & Research</a>
+            <a href="#requirements">User Requirements</a>
+            <a href="#ideation">Ideation & Alternatives</a>
+            <a href="#implementation">Technical Implementation</a>
+            <a href="#evaluation">Evaluation & Reflection</a>
+          </div>
+        </div>
+        <aside class="meta-card">
+          <h3>Project Snapshot</h3>
+          <div class="meta-list">
+            <div><strong>Group:</strong> C3-6</div>
+            <div><strong>Prototype:</strong> <a href="https://rainm1st.github.io/" target="_blank" rel="noreferrer" style="color:#dce5ff;">Hosted Demo</a></div>
+            <div><strong>Low-Fi:</strong> <a href="./assets/lowfi/wireframes-v2-en.html" target="_blank" rel="noreferrer" style="color:#dce5ff;">English Wireframes</a></div>
+            <div><strong>Focus:</strong> Real-time coach-trainee coordination in gym sessions</div>
+            <div><strong>Current State:</strong> Portfolio scaffold with placeholders for field evidence and testing</div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <nav class="jump">
+      <a href="#architecture">Architecture</a>
+      <a href="#motivation">1</a>
+      <a href="#requirements">2</a>
+      <a href="#ideation">3</a>
+      <a href="#implementation">4</a>
+      <a href="#evaluation">5</a>
+    </nav>
+
+    <section class="section" id="architecture">
+      <div class="kicker">Project Overview</div>
+      <h2>Project Architecture</h2>
+      <div class="summary-grid">
+        <div>
+          <div class="architecture">
+            <div class="arch-box">
+              <h3>Trainee Interface</h3>
+              <p>Workout browsing, live session guidance, companion features, and session recap.</p>
+            </div>
+            <div class="arch-arrow">?</div>
+            <div class="arch-box">
+              <h3>Shared Session Logic</h3>
+              <p>State updates, progress tracking, event logs, and telemetry-informed interaction rules.</p>
+            </div>
+            <div class="arch-arrow">?</div>
+            <div class="arch-box">
+              <h3>Coach Interface</h3>
+              <p>Multi-user monitoring, alert prioritization, intervention controls, and messaging.</p>
+            </div>
+          </div>
+          <div class="note">
+            <strong>Architecture rationale</strong><br />
+            The system is intentionally modeled as a shared service loop rather than two isolated screens. This supports fast intervention, synchronized awareness, and more useful session summaries.
+          </div>
+        </div>
+        <div class="deliverable">
+          <h3>What this portfolio demonstrates</h3>
+          <div class="highlight">
+            <div class="card soft-blue"><h3>Research</h3><p>Track motivation, academic and market gap analysis, and stakeholder definition.</p></div>
+            <div class="card soft-mint"><h3>Iteration</h3><p>Low-fi wireframes, alternatives, and rationale for choosing the dashboard direction.</p></div>
+            <div class="card soft-peach"><h3>Delivery</h3><p>High-fi prototype, implementation overview, and placeholders for final evaluation evidence.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="motivation">
+      <div class="kicker">1. Motivation & Research</div>
+      <h2>The Why</h2>
+      <p>
+        Our group chose the Active Lifestyles track because gym training is a highly social, physically demanding,
+        and feedback-sensitive activity, yet many existing digital tools only support the workout before it starts
+        or after it ends. In real gym sessions, coaches often need to supervise multiple trainees at once, while
+        trainees need quick reassurance that they are using the right equipment, moving at the right pace, and
+        staying within a safe and effective training state. We saw a clear opportunity to design something more
+        human-centered than a static fitness log or video library. TrainerSync was therefore conceived as a
+        connected training experience that links the coach dashboard and trainee interface through real-time
+        status cues, lightweight telemetry logic, and shared session feedback. We were also interested in the
+        playful dimension of active systems: rather than only recording what happened, the system should shape
+        motivation in the moment. This track fits our strengths because it allowed us to combine interface design,
+        interaction flow, fitness-domain content, and service thinking into one coherent project. In short, we
+        selected Active Lifestyles because it offers a meaningful design challenge where better interaction design
+        can directly improve confidence, safety, coordination, and sustained engagement.
+      </p>
+
+      <h3>The Gap</h3>
+      <div class="grid-2">
+        <article class="card soft-blue">
+          <h3>Academic Papers</h3>
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>3 Things Done Well</th>
+                <th>3 Things Missed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Consolvo et al. (2008)</td>
+                <td>Clear activity design requirements; behavior change framing; strong motivation lens.</td>
+                <td>Little focus on multi-user coaching; no gym-floor coordination; limited live intervention detail.</td>
+              </tr>
+              <tr>
+                <td>Hamari et al. (2014)</td>
+                <td>Useful gamification synthesis; identifies engagement mechanisms; good comparative framing.</td>
+                <td>Not specific to fitness coaching; weak context sensitivity; little operational design guidance.</td>
+              </tr>
+              <tr>
+                <td>Sardi et al. (2017)</td>
+                <td>Health-oriented gamification review; broad evidence base; useful motivational patterns.</td>
+                <td>Few coach-trainee service models; limited session-based analysis; lacks spatial training context.</td>
+              </tr>
+              <tr>
+                <td>Brooke (1996) / SUS</td>
+                <td>Fast usability measure; easy to administer; comparable across iterations.</td>
+                <td>No emotional depth; does not explain why tasks fail; not specific to embodied activity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card soft-mint">
+          <h3>Commercial Products</h3>
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>3 Things Done Well</th>
+                <th>3 Things Missed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Keep</td>
+                <td>Large exercise library; accessible plans; mobile-first learning.</td>
+                <td>Weak live coach linkage; limited onsite adaptation; passive post-hoc support.</td>
+              </tr>
+              <tr>
+                <td>Apple Fitness+</td>
+                <td>High production quality; guided sessions; strong device ecosystem.</td>
+                <td>No shared coach dashboard; not designed for gym-floor supervision; weak multi-user context.</td>
+              </tr>
+              <tr>
+                <td>Strava</td>
+                <td>Excellent tracking; strong social visibility; long-term performance history.</td>
+                <td>Not exercise-instruction focused; lacks live correction; poor indoor coach workflow.</td>
+              </tr>
+              <tr>
+                <td>Nike Training Club</td>
+                <td>Structured guidance; clear workout content; approachable for beginners.</td>
+                <td>No real-time coach intervention; little adaptive group support; recap is not coach-centered.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <h3>The Stakeholders</h3>
+      <div class="grid-2">
+        <article class="card persona">
+          <img src="./assets/images/personas/persona-trainee.png" alt="Trainee persona" />
+          <div class="body">
+            <h3>Primary User: Li Chen (Trainee)</h3>
+            <p class="small">Age 20 | Undergraduate | Beginner gym trainee | Mobile-first</p>
+            <ul>
+              <li><strong>Goals:</strong> Understand workout intensity, complete tasks clearly, stay motivated.</li>
+              <li><strong>Pain Points:</strong> Delayed correction, fragmented instructions, weak post-session reflection.</li>
+              <li><strong>Needs:</strong> Real-time cues, actionable prompts, and a recap showing training quality.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card persona">
+          <img src="./assets/images/personas/persona-coach.png" alt="Coach persona" />
+          <div class="body">
+            <h3>Secondary User: Yi Wang (Coach)</h3>
+            <p class="small">Age 30 | Professional fitness coach | Tablet/PC first</p>
+            <ul>
+              <li><strong>Goals:</strong> Monitor multiple trainees, send targeted strategies, review training logs.</li>
+              <li><strong>Pain Points:</strong> Split attention, fragmented signals, repetitive instruction overhead.</li>
+              <li><strong>Needs:</strong> Dashboard-first overview, low-friction intervention, and centralized history.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="requirements">
+      <div class="kicker">2. User Requirements</div>
+      <h2>User Journey Map</h2>
+      <div class="flow">
+        <article class="flow-step"><strong>1. Before Session</strong><p>The trainee checks the plan but may not know which equipment or intensity matters most.</p></article>
+        <article class="flow-step"><strong>2. Warm-up</strong><p>The trainee starts moving but receives no clear pacing confirmation from the environment.</p></article>
+        <article class="flow-step"><strong>3. Main Workout</strong><p>The trainee switches equipment and tasks while the coach supervises several people at once.</p></article>
+        <article class="flow-step"><strong>4. Intervention</strong><p>Guidance is often verbal, fragmented, and difficult to deliver consistently in a busy gym.</p></article>
+        <article class="flow-step"><strong>5. Recap</strong><p>Users see completion, but not enough evidence about intensity quality or coaching implications.</p></article>
+      </div>
+
+      <h3>Requirements List: 3 Must-Haves for a Playful System</h3>
+      <ul class="req-list">
+        <li><strong>Live telemetry gamification:</strong> convert training state into visible progress and feedback cues.</li>
+        <li><strong>Coach boost interventions:</strong> allow the coach to send immediate prompts with minimal interaction cost.</li>
+        <li><strong>Location-aware or session-aware social support:</strong> connect nearby people and shared momentum during training.</li>
+      </ul>
+
+      <h3>Evidence of Life</h3>
+      <p class="small">Place real interview, observation, or site-visit evidence in the folder placeholders before final submission.</p>
+      <div class="media-grid">
+        <article class="media-slot"><strong>Evidence 1</strong><p>Interview or observation photo.</p></article>
+        <article class="media-slot"><strong>Evidence 2</strong><p>Interview or observation photo.</p></article>
+        <article class="media-slot"><strong>Evidence 3</strong><p>Interview or observation photo.</p></article>
+        <article class="media-slot"><strong>Evidence 4</strong><p>Interview or observation photo.</p></article>
+        <article class="media-slot"><strong>Evidence 5</strong><p>Interview or observation photo.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="ideation">
+      <div class="kicker">3. Ideation & Alternatives</div>
+      <h2>Crazy Eights</h2>
+      <p class="small">Replace the placeholders below with the 8 rapid hand-drawn sketches used in your ideation process.</p>
+      <div class="grid-4">
+        <article class="sketch-slot"><strong>Sketch 1</strong><p>Rapid concept frame.</p></article>
+        <article class="sketch-slot"><strong>Sketch 2</strong><p>Rapid concept frame.</p></article>
+        <article class="sketch-slot"><strong>Sketch 3</strong><p>Rapid concept frame.</p></article>
+        <article class="sketch-slot"><strong>Sketch 4</strong><p>Rapid concept frame.</p></article>
+        <article class="sketch-slot"><strong>Sketch 5</strong><p>Rapid concept frame.</p></article>
+        <article class="sketch-slot"><strong>Sketch 6</strong><p>Rapid concept frame.</p></article>
+        <article class="sketch-slot"><strong>Sketch 7</strong><p>Rapid concept frame.</p></article>
+        <article class="sketch-slot"><strong>Sketch 8</strong><p>Rapid concept frame.</p></article>
+      </div>
+
+      <h3>Design Alternatives</h3>
+      <div class="grid-3">
+        <article class="card soft-peach"><h3>Alternative A: AR Pose Estimation</h3><p>High novelty and potentially richer correction, but intrusive in a gym setting and dependent on camera framing.</p></article>
+        <article class="card soft-mint"><h3>Alternative B: Telemetry-Driven Dashboard</h3><p>Chosen direction. Supports lightweight, hands-free coordination with strong coach visibility and low cognitive load.</p></article>
+        <article class="card soft-blue"><h3>Alternative C: Summary-Only Tracker</h3><p>Useful for records, but too passive because it fails to support the moment when intervention matters most.</p></article>
+      </div>
+
+      <div class="note">
+        <strong>Why Alternative B won</strong><br />
+        It fits real gym constraints better than the other concepts because it supports fast interventions, reduced attention switching, and shared visibility across multiple trainees.
+      </div>
+
+      <h3>Low-Fi Prototype</h3>
+      <div class="prototype-card">
+        <p>
+          The translated English wireframe file below is used as the low-fidelity artifact for this portfolio.
+          It captures the main trainee and coach interaction flows before high-fidelity implementation.
+        </p>
+        <p>
+          <a class="cta-link" href="./assets/lowfi/wireframes-v2-en.html" target="_blank" rel="noreferrer">Open Low-Fi Wireframes</a>
+          <a class="cta-link" href="#">Replace with Figma Link</a>
+        </p>
+        <div class="prototype-preview">
+          <iframe src="./assets/lowfi/wireframes-v2-en.html" title="Low-fidelity prototype preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="implementation">
+      <div class="kicker">4. Technical Implementation</div>
+      <h2>High-Fidelity Prototype and Current Interface Coverage</h2>
+      <p>Current hosted demo: <a href="https://rainm1st.github.io/" target="_blank" rel="noreferrer">https://rainm1st.github.io/</a></p>
+
+      <h3>High-Fi Screens</h3>
+      <div class="app-gallery">
+        <figure class="app-shot"><img src="./assets/images/app/f1.png" alt="Home screen" /><figcaption>Home</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f2.png" alt="Library screen" /><figcaption>Library</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f3.png" alt="Detail screen" /><figcaption>Detail</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f4.png" alt="Live screen" /><figcaption>Live</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f5.png" alt="Map screen" /><figcaption>Map</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f6.png" alt="Companion screen" /><figcaption>Companion</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f7.png" alt="Profile screen" /><figcaption>Profile</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f8.png" alt="Coach home screen" /><figcaption>Coach Home</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f9.png" alt="Coach trainees screen" /><figcaption>Trainees</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f10.png" alt="Coach live detail screen" /><figcaption>Live Detail</figcaption></figure>
+        <figure class="app-shot"><img src="./assets/images/app/f11.png" alt="Coach messages screen" /><figcaption>Messages</figcaption></figure>
+      </div>
+
+      <h3>Individual Contributions</h3>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Student ID</th>
+            <th>Built / Led</th>
+            <th>Evidence / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Na Li</td><td>2361132</td><td>[Fill in]</td><td>[Code / design / testing evidence]</td></tr>
+          <tr><td>Zifan Wang</td><td>2362457</td><td>[Fill in]</td><td>[Code / design / testing evidence]</td></tr>
+          <tr><td>Kan Liu</td><td>2362244</td><td>[Fill in]</td><td>[Code / design / testing evidence]</td></tr>
+          <tr><td>Jintong Zhang</td><td>2360862</td><td>[Fill in]</td><td>[Code / design / testing evidence]</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="evaluation">
+      <div class="kicker">5. Evaluation & Reflection</div>
+      <h2>Usability Testing</h2>
+      <p>This section is prepared for Alpha-version testing with 3 real participants. Replace the placeholders below with real findings and evidence.</p>
+      <div class="grid-3">
+        <article class="test-slot"><strong>Participant 1</strong><p>Profile, tasks completed, issues found, SUS score.</p></article>
+        <article class="test-slot"><strong>Participant 2</strong><p>Profile, tasks completed, issues found, SUS score.</p></article>
+        <article class="test-slot"><strong>Participant 3</strong><p>Profile, tasks completed, issues found, SUS score.</p></article>
+      </div>
+
+      <h3>Iterative Refinement</h3>
+      <div class="grid-2">
+        <article class="card soft-peach"><h3>Before</h3><p>Insert an earlier screenshot and explain the usability issue found during testing.</p></article>
+        <article class="card soft-mint"><h3>After</h3><p>Insert the revised screenshot and explain what changed because of user feedback.</p></article>
+      </div>
+
+      <h3>Final Reflection</h3>
+      <p>
+        TrainerSync raises both social and ethical questions. The system can improve confidence and coordination,
+        but it also introduces questions about data visibility, the interpretation of biometric signals, and the balance
+        between playful motivation and over-monitoring. In later versions, we would need explicit consent flows,
+        clear session boundaries, better explanations of how guidance is generated, and safeguards against misreading
+        telemetry as authoritative medical feedback. AI also played a supporting role in this project for content drafting
+        and some visual ideation assets, so transparency and correct citation remain necessary parts of responsible delivery.
+      </p>
+    </section>
+
+    <footer>
+      TrainerSync process portfolio scaffold. All remaining placeholders should be replaced with final team evidence before submission.
+    </footer>
+  </div>
+</body>
+</html>
