@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrainerSync Low-Fidelity Wireframes</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --panel: #161a22;
+      --panel-2: #1c2430;
+      --line: #2a3444;
+      --text: #e7ecf6;
+      --muted: #8e9ab0;
+      --blue: #4d8fff;
+      --green: #36d48f;
+      --purple: #b784ff;
+      --orange: #ffae57;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, rgba(77,143,255,.12), transparent 20%), var(--bg);
+      color: var(--text);
+      padding: 24px 16px 48px;
+    }
+    .intro {
+      max-width: 960px;
+      margin: 0 auto 18px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .intro h1 {
+      color: white;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    .switcher {
+      max-width: 980px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-right: 4px;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.active { color: white; border-color: var(--blue); background: rgba(77,143,255,.18); }
+    button.coach.active { border-color: var(--purple); background: rgba(183,132,255,.18); }
+    .frame-wrap { display: flex; justify-content: center; }
+    .phone {
+      width: 400px;
+      min-height: 844px;
+      border-radius: 42px;
+      border: 2px solid var(--line);
+      background: #11151d;
+      box-shadow: 0 0 0 10px #090b10, 0 24px 70px rgba(0,0,0,.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .island { width: 120px; height: 34px; background: #05070a; border-radius: 999px; margin: 14px auto 8px; }
+    .screen-label { text-align: center; color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+    .screen-label span { color: var(--blue); }
+    .page { display: none; flex: 1; flex-direction: column; }
+    .page.active { display: flex; }
+    .topbar, .subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      border-bottom: 1px solid #1f2633;
+    }
+    .topbar h2, .subbar h2 { font-size: 16px; }
+    .content { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      border: 1px solid #243043;
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--panel-2);
+    }
+    .card-title {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 8px;
+    }
+    .input, .chip, .btn, .list, .mini {
+      border: 1px dashed #344258;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--muted);
+    }
+    .btn {
+      border-style: solid;
+      text-align: center;
+      font-weight: 700;
+    }
+    .btn.primary { color: var(--blue); border-color: var(--blue); background: rgba(77,143,255,.08); }
+    .btn.purple { color: var(--purple); border-color: var(--purple); background: rgba(183,132,255,.08); }
+    .chip-row, .grid2, .stats, .nav, .actions { display: grid; gap: 8px; }
+    .chip-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav {
+      margin-top: auto;
+      padding: 10px 8px 18px;
+      border-top: 1px solid #1f2633;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .nav.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .nav-item {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      padding-top: 6px;
+    }
+    .nav-item.active { color: var(--blue); }
+    .nav-item.active.coach { color: var(--purple); }
+    .hero-title { font-size: 28px; font-weight: 800; line-height: 1.05; margin: 8px 0; }
+    .muted { color: var(--muted); line-height: 1.5; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: #2b3648; display: flex; align-items: center; justify-content: center;
+    }
+    .row, .row-between { display: flex; align-items: center; gap: 10px; }
+    .row-between { justify-content: space-between; }
+    .pill {
+      display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid #325f86; color: white; background: rgba(77,143,255,.12);
+    }
+    .pill.green { border-color: rgba(54,212,143,.4); background: rgba(54,212,143,.12); color: var(--green); }
+    .pill.purple { border-color: rgba(183,132,255,.4); background: rgba(183,132,255,.12); color: var(--purple); }
+    .chart, .map {
+      border: 1px dashed #364761;
+      border-radius: 14px;
+      min-height: 86px;
+      display: flex; align-items: center; justify-content: center;
+      color: #56647d;
+      background: #111722;
+    }
+    .map { min-height: 180px; }
+    .bubble-right, .bubble-left {
+      max-width: 78%; padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45;
+    }
+    .bubble-right { margin-left: auto; background: rgba(77,143,255,.2); border: 1px solid rgba(77,143,255,.35); }
+    .bubble-left { background: #1c2430; border: 1px solid #2c394f; }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <h1>TrainerSync Low-Fidelity Wireframes</h1>
+    <p>This English low-fidelity prototype captures early interface alternatives for both trainee and coach workflows. It is included in the process portfolio as evidence of iterative design and early interaction planning.</p>
+  </div>
+
+  <div class="switcher">
+    <div class="group"><span class="label">General</span><button class="active" onclick="go('p0', this)">P0 Login</button><button onclick="go('p0b', this)">P0 Register</button></div>
+    <div class="group"><span class="label">Trainee</span><button onclick="go('p1', this)">P1 Home</button><button onclick="go('p2', this)">P2 Library</button><button onclick="go('p3', this)">P3 Live</button><button onclick="go('p4', this)">P4 Summary</button><button onclick="go('p5', this)">P5 Companion</button><button onclick="go('p6', this)">P6 Profile</button></div>
+    <div class="group"><span class="label">Coach</span><button class="coach" onclick="go('c1', this, true)">C1 Dashboard</button><button class="coach" onclick="go('c2', this, true)">C2 Trainees</button><button class="coach" onclick="go('c3', this, true)">C3 Detail</button><button class="coach" onclick="go('c4', this, true)">C4 Messages</button></div>
+  </div>
+
+  <div class="screen-label" id="screenLabel"><span>P0</span> ? Login</div>
+  <div class="frame-wrap">
+    <div class="phone" id="phone">
+      <div class="island"></div>
+
+      <section class="page active" id="p0">
+        <div class="content" style="justify-content:center; flex:1; padding-top:36px;">
+          <div style="text-align:center;">
+            <div class="hero-title">TrainerSync</div>
+            <p class="muted">A connected workout experience for trainees and coaches.</p>
+          </div>
+          <div class="input">Phone Number</div>
+          <div class="input">Password</div>
+          <div class="btn primary">Login</div>
+          <div class="muted" style="text-align:center;">OR</div>
+          <div class="grid2">
+            <div class="btn">Apple Login</div>
+            <div class="btn">Google Login</div>
+          </div>
+          <div class="row-between muted"><span onclick="go('p0b')" style="cursor:pointer;color:var(--blue);">Register</span><span>Forgot Password</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="p0b">
+        <div class="subbar"><span>? Back</span><h2>Register Account</h2><span></span></div>
+        <div class="content">
+          <div class="grid2"><div class="btn primary">Register Trainee</div><div class="btn purple">Register Coach</div></div>
+          <div class="input">Display Name</div>
+          <div class="input">Phone Number</div>
+          <div class="input">Password</div>
+          <div class="grid2"><div class="input">Height (cm)</div><div class="input">Weight (kg)</div></div>
+          <div class="card"><div class="card-title">Training Level</div><div class="grid2"><div class="btn primary">Beginner</div><div class="btn">Intermediate</div></div></div>
+          <div class="btn primary">Create Account</div>
+        </div>
+      </section>
+
+      <section class="page" id="p1">
+        <div class="topbar"><h2>TrainerSync Home</h2><div class="row"><div>??</div><div class="avatar">NL</div></div></div>
+        <div class="content">
+          <div class="card">
+            <div class="pill green">Trainer Online</div>
+            <div class="hero-title" style="font-size:22px; margin-top:10px;">Ready for today's upper push session?</div>
+            <p class="muted">A fast entry point into the current workout plan, readiness state, and coach-linked guidance.</p>
+          </div>
+          <div class="stats">
+            <div class="card"><div class="card-title">Duration</div><strong>45 min</strong></div>
+            <div class="card"><div class="card-title">Exercises</div><strong>6</strong></div>
+            <div class="card"><div class="card-title">Weekly Progress</div><strong>5 / 6</strong></div>
+            <div class="card"><div class="card-title">Average HR</div><strong>138 bpm</strong></div>
+          </div>
+          <div class="card"><div class="card-title">Nearby Buddies</div><div class="list">Xiao Ming ? Bench Press ? 5 m away</div><div class="list" style="margin-top:8px;">Xiao Hong ? Squat ? 12 m away</div></div>
+        </div>
+        <div class="nav five"><div class="nav-item active">Home</div><div class="nav-item">Library</div><div class="nav-item">Live</div><div class="nav-item">Companion</div><div class="nav-item">Profile</div></div>
+      </section>
+
+      <section class="page" id="p2">
+        <div class="subbar"><span>? Back</span><h2>Exercise Library</h2><span></span></div>
+        <div class="content">
+          <div class="input">Search exercise, muscle, or equipment</div>
+          <div class="card"><div class="card-title">Filters</div><div class="chip-row"><div class="chip">Chest</div><div class="chip">Back</div><div class="chip">Legs</div><div class="chip">Cable</div><div class="chip">Machine</div><div class="chip">Beginner</div></div></div>
+          <div class="grid2">
+            <div class="card"><div class="chart">Exercise Card</div><p class="muted" style="margin-top:8px;">Incline Press</p></div>
+            <div class="card"><div class="chart">Exercise Card</div><p class="muted" style="margin-top:8px;">Lat Pulldown</p></div>
+          </div>
+          <div class="card"><div class="card-title">Selected Exercise</div><p class="muted">The low-fi version tested whether users understood the relationship between filters, selected movement, and the next training step.</p><div class="btn primary" style="margin-top:10px;">Start This Exercise</div></div>
+        </div>
+        <div class="nav five"><div class="nav-item">Home</div><div class="nav-item active">Library</div><div class="nav-item">Live</div><div class="nav-item">Companion</div><div class="nav-item">Profile</div></div>
+      </section>
+
+      <section class="page" id="p3">
+        <div class="subbar"><span>Training Mode</span><h2>Incline Bench Press</h2><span>Finish</span></div>
+        <div class="content">
+          <div class="grid2">
+            <div class="card"><div class="card-title">Heart Rate</div><div class="chart">142 bpm ? Target Zone</div></div>
+            <div class="card"><div class="card-title">Sets & Tempo</div><div class="chart">Set 3 / 5 ? Tempo Control</div></div>
+          </div>
+          <div class="card"><div class="card-title">Guidance Cues</div><div class="list">Breathing cue</div><div class="list" style="margin-top:8px;">Posture cue</div></div>
+          <div class="card"><div class="card-title">Companion Actions</div><div class="actions"><div class="btn">Keep Going</div><div class="btn">Take Rest</div><div class="btn">Breathing Cue</div><div class="btn">Send Support</div></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="p4">
+        <div class="subbar"><span>? Back</span><h2>Session Summary</h2><span></span></div>
+        <div class="content">
+          <div class="stats">
+            <div class="card"><div class="card-title">Duration</div><strong>45 min</strong></div>
+            <div class="card"><div class="card-title">Exercises</div><strong>8</strong></div>
+            <div class="card"><div class="card-title">Average HR</div><strong>142 bpm</strong></div>
+            <div class="card"><div class="card-title">Peak HR</div><strong>157 bpm</strong></div>
+          </div>
+          <div class="card"><div class="card-title">Heart Rate Chart</div><div class="chart">Session Timeline Chart</div></div>
+          <div class="card"><div class="card-title">Performance Notes</div><p class="muted">The low-fi recap explored whether users preferred completion-only feedback or a more quality-oriented summary.</p></div>
+        </div>
+      </section>
+
+      <section class="page" id="p5">
+        <div class="topbar"><h2>Companion</h2><div class="row"><div>??</div><div>??</div></div></div>
+        <div class="content">
+          <div class="map">Nearby map and buddy positions</div>
+          <div class="card"><div class="card-title">Current Sync</div><div class="list">You ? Bench Press ? Set 3 / 5</div><div class="list" style="margin-top:8px;">Coach ? Monitoring live metrics</div></div>
+          <div class="card"><div class="card-title">Chat Preview</div><div class="bubble-right">Coach, the press feels stable today.</div><div class="bubble-left" style="margin-top:10px;">Good. Slow down the lowering phase on the next two reps.</div></div>
+        </div>
+        <div class="nav five"><div class="nav-item">Home</div><div class="nav-item">Library</div><div class="nav-item">Live</div><div class="nav-item active">Companion</div><div class="nav-item">Profile</div></div>
+      </section>
+
+      <section class="page" id="p6">
+        <div class="topbar"><h2>Profile</h2><div class="avatar">NL</div></div>
+        <div class="content">
+          <div class="card"><div class="row"><div class="avatar">NL</div><div><strong>Na Li</strong><p class="muted">Beginner trainee ? Level 12</p></div></div></div>
+          <div class="stats">
+            <div class="card"><div class="card-title">Total Sessions</div><strong>128</strong></div>
+            <div class="card"><div class="card-title">Total Time</div><strong>96 h</strong></div>
+          </div>
+          <div class="card"><div class="card-title">Recent History</div><div class="list">Upper Push ? 45 min ? 142 bpm</div><div class="list" style="margin-top:8px;">Leg Day ? 52 min ? 155 bpm</div></div>
+        </div>
+        <div class="nav five"><div class="nav-item">Home</div><div class="nav-item">Library</div><div class="nav-item">Live</div><div class="nav-item">Companion</div><div class="nav-item active">Profile</div></div>
+      </section>
+
+      <section class="page" id="c1">
+        <div class="topbar"><h2>Coach Dashboard</h2><div class="pill purple">3 live trainees</div></div>
+        <div class="content">
+          <div class="stats">
+            <div class="card"><div class="card-title">Trainees</div><strong>12</strong></div>
+            <div class="card"><div class="card-title">Live Now</div><strong>3</strong></div>
+          </div>
+          <div class="card"><div class="card-title">Priority List</div><div class="list">Xiao Ming ? Bench Press ? Normal</div><div class="list" style="margin-top:8px;">Xiao Hong ? Squat ? Alert</div></div>
+          <div class="card"><div class="card-title">Fast Actions</div><div class="actions"><div class="btn purple">Send Cue</div><div class="btn purple">Rest Cue</div><div class="btn purple">Open Detail</div><div class="btn purple">Open Messages</div></div></div>
+        </div>
+        <div class="nav"><div class="nav-item active coach">Home</div><div class="nav-item coach">Trainees</div><div class="nav-item coach">Detail</div><div class="nav-item coach">Messages</div></div>
+      </section>
+
+      <section class="page" id="c2">
+        <div class="subbar"><span>? Back</span><h2>Trainee List</h2><span></span></div>
+        <div class="content">
+          <div class="chip-row"><div class="chip">All</div><div class="chip">Live</div><div class="chip">Offline</div></div>
+          <div class="card"><div class="card-title">Live Trainees</div><div class="list">Xiao Ming ? Bench Press ? 142 bpm</div><div class="list" style="margin-top:8px;">Xiao Hong ? Squat ? 162 bpm</div></div>
+          <div class="card"><div class="card-title">All Trainees</div><div class="list">Xiao Gang ? Offline ? last session yesterday</div><div class="list" style="margin-top:8px;">Emma Allen ? Recovery mode</div></div>
+        </div>
+        <div class="nav"><div class="nav-item coach">Home</div><div class="nav-item active coach">Trainees</div><div class="nav-item coach">Detail</div><div class="nav-item coach">Messages</div></div>
+      </section>
+
+      <section class="page" id="c3">
+        <div class="subbar"><span>? Back</span><h2>Live Detail</h2><span></span></div>
+        <div class="content">
+          <div class="card"><div class="card-title">Current Status</div><p class="muted">Xiao Ming ? Bench Press ? Set 3 / 5 ? 18 minutes elapsed</p><div class="chart" style="margin-top:10px;">Live trend chart</div></div>
+          <div class="card"><div class="card-title">Coach Controls</div><div class="actions"><div class="btn purple">Send Cue</div><div class="btn purple">Rest Cue</div><div class="btn purple">Applause</div><div class="btn purple">Open Chat</div></div></div>
+          <div class="card"><div class="card-title">Recent History</div><div class="list">Upper Push ? 45 min ? 142 bpm</div><div class="list" style="margin-top:8px;">Leg Day ? 52 min ? 155 bpm</div></div>
+        </div>
+        <div class="nav"><div class="nav-item coach">Home</div><div class="nav-item coach">Trainees</div><div class="nav-item active coach">Detail</div><div class="nav-item coach">Messages</div></div>
+      </section>
+
+      <section class="page" id="c4">
+        <div class="subbar"><span>? Back</span><h2>Messages</h2><span></span></div>
+        <div class="content">
+          <div class="card"><div class="card-title">Recent Threads</div><div class="list">Xiao Ming ? Coach, today's press feels better than last week.</div><div class="list" style="margin-top:8px;">Xiao Hong ? Rest cue received, slowing down now.</div></div>
+          <div class="card"><div class="card-title">Chat</div><div class="bubble-right">Coach, today's press feels better than last week.</div><div class="bubble-left" style="margin-top:10px;">Yes, your tempo is more stable. Keep your exhale controlled on the drive up.</div><div class="bubble-right" style="margin-top:10px;">Got it. I will keep the shoulders down.</div><div class="input" style="margin-top:12px;">Type a coaching message...</div></div>
+        </div>
+        <div class="nav"><div class="nav-item coach">Home</div><div class="nav-item coach">Trainees</div><div class="nav-item coach">Detail</div><div class="nav-item active coach">Messages</div></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const pages = {
+      p0: 'P0 ? Login',
+      p0b: 'P0b ? Register',
+      p1: 'P1 ? Home',
+      p2: 'P2 ? Exercise Library',
+      p3: 'P3 ? Live Training',
+      p4: 'P4 ? Session Summary',
+      p5: 'P5 ? Companion',
+      p6: 'P6 ? Profile',
+      c1: 'C1 ? Coach Dashboard',
+      c2: 'C2 ? Trainee List',
+      c3: 'C3 ? Live Detail',
+      c4: 'C4 ? Messages'
+    };
+
+    function go(id, btn = null, coach = false) {
+      document.querySelectorAll('.page').forEach((page) => page.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.switcher button').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const label = pages[id] || id;
+      const [code, name] = label.split(' ? ');
+      document.getElementById('screenLabel').innerHTML = `<span>${code}</span> ? ${name}`;
+      const phone = document.getElementById('phone');
+      if (coach || id.startsWith('c')) {
+        phone.style.borderColor = '#5a3c77';
+      } else {
+        phone.style.borderColor = '#2a3444';
+      }
+    }
+  </script>
+</body>
+</html>
