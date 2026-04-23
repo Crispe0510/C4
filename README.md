@@ -1,25 +1,30 @@
-﻿# TrainerSync Process Portfolio Folder
+﻿# TrainerSync Process Portfolio
 
-This folder is structured so it can be uploaded directly to GitHub Pages or committed into the repository as a standalone portfolio site.
+This folder contains the standalone English process portfolio for the CPT208 TrainerSync project. It can be uploaded directly to GitHub Pages or committed as a static site.
 
-## Files
+## Key Files
+
 - `index.html`: main portfolio page
-- `assets/styles.css`: portfolio styling
-- `assets/images/app`: copied application screenshots (`f1` to `f11`)
-- `assets/images/personas`: copied persona images
-- `assets/images/research/evidence-of-life`: placeholder folder for interview / site observation photos
-- `assets/images/ideation/crazy-eights`: placeholder folder for 8 sketch photos
-- `assets/images/testing`: placeholder folder for usability testing screenshots and before/after comparisons
+- `assets/styles.css`: responsive portfolio styling
+- `assets/images/architecture/project-architecture.svg`: project architecture diagram
+- `assets/lowfi/wireframes-v2_eng.html`: updated interactive low-fidelity wireframe
+- `assets/images/journey_map`: user journey map images
+- `assets/images/before`: earlier alpha screenshots
+- `assets/images/app`: current high-fidelity screenshots (`f1.png` to `f11.png`)
+- `assets/images/personas`: trainee and coach persona images
 
-## Before Final Submission
-You still need to replace placeholders with real project evidence:
-- 5 evidence-of-life photos or short video thumbnails
-- 8 Crazy Eights sketch photos
-- Real Figma low-fi prototype link
-- Alpha usability testing results from 3 participants
-- Before/after screenshots based on feedback
-- Individual contribution details for all 4 team members
-- Final AI disclosure wording if required by your university policy
+## Live Links
+
+- High-fidelity system: https://rainm1st.github.io/CPT208-TrainerSync/
+- Local portfolio entry: `index.html`
+
+## Notes Before Final Submission
+
+- The Evidence of Life and Crazy Eights sections were removed because the source images are not ready yet.
+- The low-fi artifact is currently an interactive HTML wireframe rather than Figma. This is acceptable as a wireframe artifact if the submission clearly explains its role in the design process.
+- The Alpha testing section is written as a draft reporting structure. Replace the sample participant labels and draft scores with verified user data if final submission requires collected evidence.
+- Check the AI disclosure wording against your university policy before submission.
 
 ## Upload Guidance
-If you upload this folder to GitHub as a standalone site, keep the folder structure unchanged so the relative image links continue to work.
+
+Keep the folder structure unchanged so all relative image and iframe links continue to work on GitHub Pages.
